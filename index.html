@@ -1,95 +1,269 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b2f2d">
-  <title>Refugio — un lugar para ser escuchado</title>
-  <style>
-    :root{--ink:#22302f;--cream:#fbf3e6;--teal:#14514e;--line:#e6d9c4}
-    *{box-sizing:border-box} body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#082220}
-    #app{max-width:660px;height:100vh;height:100dvh;margin:auto;background:var(--cream);display:flex;flex-direction:column;overflow:hidden}
-    header{background:#0b2f2d;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
-    header h1{font-size:18px;margin:0} header p{font-size:11px;margin:1px 0 0;color:#b9d8d1}
-    button{font:inherit} .headbtn{border:1px solid #ffffff35;background:#ffffff18;color:white;border-radius:999px;padding:8px 12px}
-    #log{flex:1;overflow:auto;padding:16px 14px}.msg{display:flex;margin:7px 0}.me{justify-content:flex-end}
-    .bubble{max-width:84%;padding:11px 14px;border-radius:20px;background:white;border:1px solid var(--line);white-space:pre-wrap}
-    .me .bubble{background:var(--teal);color:white;border-bottom-right-radius:7px}.bot .bubble{border-bottom-left-radius:7px}
-    .chips{display:flex;gap:8px;padding:7px 12px;overflow:auto}.chip{flex:none;border:1px solid #cfdcd6;background:white;color:var(--teal);border-radius:999px;padding:8px 12px}
-    form{display:flex;gap:8px;padding:5px 12px 10px} textarea{flex:1;min-height:48px;max-height:120px;resize:none;border:1px solid #dfd2bd;border-radius:24px;padding:12px 16px;font:inherit}
-    #send{width:48px;height:48px;border:none;border-radius:50%;background:var(--teal);color:white}.foot{font-size:11px;text-align:center;margin:0;padding:4px 12px 8px;color:#6b7b78}
-    #breath{position:fixed;inset:0;z-index:5;background:#0d3b38;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-    #breath.hidden{display:none}.orb{width:180px;height:180px;margin:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6efe8,#1f6f6a);transition:transform 4s ease}
-    .crisis{max-width:430px;margin:7px 0;padding:14px;border-radius:16px;border-left:5px solid #c96f4a;background:#fdeadc}
-    .crisis a{display:inline-block;font-weight:bold;color:#0b3d3b;padding:4px 8px;background:white;border-radius:999px;text-decoration:none;margin-right:6px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refugio — un espacio para hablar</title>
+<style>
+  :root {
+    --navy: #2c3e5c;
+    --navy-soft: #4a5f80;
+    --navy-pale: #e8edf5;
+    --navy-mist: #f4f7fb;
+    --white: #ffffff;
+    --text: #1f2a3d;
+    --text-soft: #5a6a82;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, var(--navy-mist) 0%, var(--navy-pale) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 1rem;
+  }
+
+  header {
+    width: 100%;
+    max-width: 720px;
+    padding: 1.5rem 1.25rem 1rem;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  header p {
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    margin-top: 0.35rem;
+  }
+
+  .chat {
+    width: 100%;
+    max-width: 720px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 1.25rem 1rem;
+    overflow-y: auto;
+  }
+
+  .msg {
+    max-width: 82%;
+    padding: 0.8rem 1rem;
+    border-radius: 1.15rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    animation: appear 0.25s ease;
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.refugio {
+    align-self: flex-start;
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--navy-pale);
+    border-bottom-left-radius: 0.4rem;
+    box-shadow: 0 2px 8px rgba(44, 62, 92, 0.06);
+  }
+
+  .msg.usuario {
+    align-self: flex-end;
+    background: var(--navy);
+    color: var(--white);
+    border-bottom-right-radius: 0.4rem;
+  }
+
+  .msg.typing {
+    color: var(--text-soft);
+    font-style: italic;
+  }
+
+  .aviso {
+    width: 100%;
+    max-width: 720px;
+    padding: 0 1.25rem 0.75rem;
+  }
+
+  .aviso div {
+    background: var(--white);
+    border-left: 4px solid var(--navy-soft);
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+  }
+
+  .aviso strong { color: var(--navy); }
+
+  form {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.75rem 1.25rem 0;
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(to top, var(--navy-pale) 70%, transparent);
+  }
+
+  textarea {
+    flex: 1;
+    resize: none;
+    border: 1px solid var(--navy-pale);
+    border-radius: 1.1rem;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.97rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    max-height: 120px;
+    line-height: 1.4;
+  }
+
+  textarea:focus {
+    border-color: var(--navy-soft);
+    box-shadow: 0 0 0 3px rgba(74, 95, 128, 0.12);
+  }
+
+  button {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button:hover { background: var(--navy-soft); }
+  button:active { transform: scale(0.94); }
+  button:disabled { opacity: 0.45; cursor: default; }
+
+  footer {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+</style>
 </head>
 <body>
-  <div id="app">
-    <header><div><h1>Refugio</h1><p>un lugar para ser escuchado</p></div><div><button class="headbtn" id="breathBtn">Respirar</button><button class="headbtn" id="clearBtn">Borrar</button></div></header>
-    <main id="log" aria-live="polite"></main>
-    <div class="chips">
-      <button class="chip" data-text="No sé qué decir">No sé qué decir</button>
-      <button class="chip" data-text="Solo quiero que me escuches">Solo quiero que me escuches</button>
-      <button class="chip" id="chipBreath">Quiero respirar</button>
-    </div>
-    <form id="form"><textarea id="input" maxlength="1400" placeholder="Escribí lo que sentís…" aria-label="Mensaje"></textarea><button id="send" aria-label="Enviar">➤</button></form>
-    <p class="foot">Creado por Ana Lucía Zeledón Camacho · Refugio no reemplaza atención profesional.</p>
-  </div>
-  <section id="breath" class="hidden" role="dialog" aria-modal="true">
-    <h2>Respiremos juntas</h2><p>Inhalá y exhalá despacio. Volvé a tu ritmo si te mareás.</p>
-    <div class="orb" id="orb"></div><h3 id="phase">Inhalá…</h3>
-    <button class="headbtn" id="closeBreath">Listo</button>
-  </section>
-  <script>
-  const log=document.getElementById('log'),input=document.getElementById('input'),form=document.getElementById('form');
-  const responses={
-    ansiedad:["Suena a que tu cuerpo está en alerta y tu cabeza no logra bajar la velocidad.","Probá exhalar más lento de lo que inhalás. Nombrá tres cosas que ves."],
-    tristeza:["Suena a que estás cargando una tristeza que pesa bastante.","Tener días así no te hace débil; te hace persona."],
-    soledad:["Suena a que te sentís muy sola y querés que alguien de verdad esté.","Un mensaje corto a una persona de confianza puede ser un primer paso."],
-    enojo:["Suena a que algo te hirió o fue injusto, y el enojo está tratando de salir.","Tenés derecho a sentir rabia. Antes de responder, tomate dos respiraciones."],
-    familia:["Suena a que en tu casa hay una tensión que te está costando mucho.","Que estén peleando no es tu culpa. Buscá un lugar seguro y una persona con quien hablar."],
-    colegio:["Suena a que el colegio se te volvió una montaña.","Una nota mide un momento, no lo que valés."],
-    culpa:["Suena a que te estás juzgando con mucha dureza.","Equivocarse no te convierte en mala persona."],
-    cansancio:["Suena a que estás cargando más de lo que tu cuerpo aguanta.","Descansar no es un premio que haya que ganarse."],
-    esperanza:["Suena a que todavía hay una parte tuya buscando una salida.","Elegí una sola cosa pequeña para hoy; lo pequeño sí se sostiene."]
-  };
-  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-  function detect(s){
-    s=norm(s);
-    if(/ansiedad|ansios|nervios|angusti|panico/.test(s))return "ansiedad";
-    if(/triste|llor|vacio|bajon|deprim/.test(s))return "tristeza";
-    if(/solo|sola|nadie|soledad/.test(s))return "soledad";
-    if(/enojo|rabia|furios|bronca|odio/.test(s))return "enojo";
-    if(/mama|papa|familia|hermano|hermana/.test(s))return "familia";
-    if(/colegio|examen|estudi|escuela|profesor/.test(s))return "colegio";
-    if(/culpa|culpable|mi culpa|arrepent/.test(s))return "culpa";
-    if(/cansad|agotad|sin fuerzas|sin energia/.test(s))return "cansancio";
-    return "esperanza";
+
+<header>
+  <h1>Refugio</h1>
+  <p>Un espacio para hablar, sin prisa y sin juicios</p>
+</header>
+
+<div class="chat" id="chat">
+  <div class="msg refugio">Hola, qué bueno que estás acá. Contame, ¿cómo te sentís hoy?</div>
+</div>
+
+<div class="aviso">
+  <div><strong>Si estás en peligro o pensando en lastimarte</strong>, llamá al 911 o al 2222-1367 (Costa Rica). No estás solo/a.</div>
+</div>
+
+<form id="form">
+  <textarea id="input" rows="1" placeholder="Escribí lo que quieras contarme..." autocomplete="off"></textarea>
+  <button type="submit" id="enviar" aria-label="Enviar">➤</button>
+</form>
+
+<footer>Refugio · hecho con cuidado</footer>
+
+<script>
+  const WORKER_URL = "https://refugio-ai-fd10.annxzc27.workers.dev";
+
+  const chat = document.getElementById("chat");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const enviar = document.getElementById("enviar");
+
+  let historial = [];
+
+  function agregar(texto, clase) {
+    const div = document.createElement("div");
+    div.className = "msg " + clase;
+    div.textContent = texto;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
   }
-  function add(who,text){
-    const w=document.createElement("div");w.className="msg "+(who==="me"?"me":"bot");
-    const b=document.createElement("div");b.className="bubble";b.textContent=text;w.appendChild(b);log.appendChild(w);log.scrollTop=log.scrollHeight;
-  }
-  function crisis(){
-    const w=document.createElement("div");w.className="msg bot";
-    const c=document.createElement("div");c.className="crisis";
-    c.innerHTML='<p><strong>Antes de seguir, quiero saber si estás a salvo.</strong></p><p>¿Estás a salvo ahora mismo? No tenés que enfrentar esto sola.</p><p><a href="tel:1322">1322</a>Línea Aquí Estoy · Costa Rica<br><a href="tel:911">911</a>Emergencias si hay peligro ahora</p><p><small>Si podés, buscá a una persona de confianza y decile cómo estás.</small></p>';
-    w.appendChild(c);log.appendChild(w);log.scrollTop=log.scrollHeight;
-  }
-  function reply(text){
-    const s=norm(text);
-    if(/suicid|matarme|quitarme la vida|me quiero morir|no quiero vivir|hacerme dano/.test(s)){crisis();return}
-    const key=detect(s),a=responses[key];
-    add("bot",a[Math.floor(Math.random()*a.length)]+" ¿Querés contarme un poco más?");
-  }
-  form.addEventListener("submit",e=>{e.preventEvent?.();e.preventDefault();const t=input.value.trim();if(!t)return;add("me",t);input.value="";setTimeout(()=>reply(t),500)});
-  document.querySelectorAll("[data-text]").forEach(b=>b.onclick=()=>{input.value=b.dataset.text;form.requestSubmit()});
-  function openBreath(){document.getElementById("breath").classList.remove("hidden");let on=true,hold=0;document.getElementById("orb").style.transform="scale(1)";const p=document.getElementById("phase");hold=setInterval(()=>{on=!on;p.textContent=on?"Inhalá…":"Exhalá…";document.getElementById("orb").style.transform=on?"scale(1)":"scale(.65)"},4000)}
-  function closeBreath(){document.getElementById("breath").classList.add("hidden")}
-  document.getElementById("breathBtn").onclick=openBreath;document.getElementById("chipBreath").onclick=openBreath;document.getElementById("closeBreath").onclick=closeBreath;
-  document.getElementById("clearBtn").onclick=()=>{if(confirm("¿Borrar toda la conversación?"))log.innerHTML=""};
-  add("bot","Hola. Soy Refugio, y este es un lugar tranquilo donde podés hablar de lo que sea, sin que nadie te apure.\n\n¿Cómo estás hoy, de verdad?");
-  </script>
+
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 120) + "px";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const texto = input.value.trim();
+    if (!texto) return;
+
+    agregar(texto, "usuario");
+    historial.push({ role: "user", content: texto });
+    input.value = "";
+    input.style.height = "auto";
+    enviar.disabled = true;
+
+    const escribiendo = agregar("Refugio está pensando...", "refugio typing");
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mensajes: historial })
+      });
+
+      const data = await res.json();
+      escribiendo.remove();
+
+      if (data.respuesta) {
+        agregar(data.respuesta, "refugio");
+        historial.push({ role: "assistant", content: data.respuesta });
+      } else {
+        agregar("Uy, algo no salió bien. Probá de nuevo en un momento.", "refugio");
+      }
+    } catch (err) {
+      escribiendo.remove();
+      agregar("No pude conectarme ahora. Revisá tu internet y probá otra vez.", "refugio");
+    }
+
+    enviar.disabled = false;
+    input.focus();
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+</script>
+
 </body>
 </html>
